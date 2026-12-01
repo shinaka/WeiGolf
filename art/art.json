@@ -1,0 +1,18 @@
+{
+  "addCorners": false,
+  "faces": {
+    "JH": "JH.jpg",
+    "JS": "JS.jpg",
+    "JD": "JD.jpg",
+    "JC": "JC.jpg",
+    "QS": "QS.jpg",
+    "QC": "QC.jpg",
+    "QH": "QH.jpg",
+    "QD": "QD.jpg",
+    "KS": "KS.jpg",
+    "KH": "KH.jpg",
+    "KD": "KD.jpg",
+    "KC": "KC.jpg"
+  },
+  "backs": []
+}

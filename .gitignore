@@ -1,0 +1,6 @@
+# The original Microsoft disk image is for reference only; never publish it.
+*.IMG
+*.img
+.superpowers/
+node_modules/
+.DS_Store
