@@ -125,7 +125,7 @@ button:disabled { opacity: 0.4; }
 
 .side img.photo { object-fit: cover; }
 .side.back img.photo { inset: 5%; width: 90%; height: 90%; border-radius: calc(var(--cw) * 0.04); }
-.side.back:has(img.photo) { background: #fffdf7; }
+.side.back:has(img.photo) { background: #fff; }
 
 .card.shake { animation: shake 0.35s; }
 
@@ -293,7 +293,7 @@ dialog button.danger { background: #f3dcdf; color: var(--danger); }
 
 .back-choice[aria-pressed="true"] { border-color: var(--felt); background: #eef3ee; }
 .back-choice img { display: block; width: 84px; height: 118px; border-radius: 8px; object-fit: cover; }
-.back-choice .photo { padding: 5px; background: #fffdf7; box-shadow: inset 0 0 0 1px #cfc8b6; }
+.back-choice .photo { padding: 5px; background: #fff; box-shadow: inset 0 0 0 1px #050505; }
 .back-choice span { display: block; font-size: 15px; margin-top: 4px; }
 
 .toggle {

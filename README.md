@@ -43,7 +43,8 @@ npm test                      # rules and stats tests (Node 20+)
 | `js/cards.js` | Card faces and backs (drawn as SVG) and custom art loading. |
 | `js/app.js` | The table, taps, animation, dialogs, and saving. |
 | `sw.js` | Offline support. Bump `VERSION` whenever you publish an update. |
-| `art/` | Custom card pictures. See `art/README.md`. |
+| `art/` | Card pictures: all 52 faces. See `art/README.md`. |
+| `tools/make_number_cards.py` | Draws the 40 number cards to match the court card art. |
 
 ## Saved data
 

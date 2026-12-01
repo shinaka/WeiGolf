@@ -1,5 +1,11 @@
 # Custom card art
 
+Every card face is a picture in this folder. The twelve court cards are family
+artwork; the forty number cards (A–10) are drawn to match them by
+`tools/make_number_cards.py`, using suit shapes lifted from the court cards'
+corners (`tools/suits/`). To restyle the number cards, change that script and
+run `python3 tools/make_number_cards.py` (macOS, needs Pillow).
+
 Any card face or card back can be replaced with your own picture. Cards you
 don't replace keep the built-in design, so you can do one card or all 52.
 

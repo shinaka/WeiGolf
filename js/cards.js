@@ -1,7 +1,8 @@
 // Card artwork. Default faces and backs are drawn here as SVG; any card or
 // back can be replaced by an image listed in art/art.json (see art/README.md).
 
-const RED = '#c8102e', BLACK = '#1d1d1f', PAPER = '#fffdf7';
+// Colours and edge match the family card art.
+const RED = '#da0201', BLACK = '#050505', PAPER = '#ffffff', EDGE = '#050505';
 const W = 250, H = 350;
 const SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 const SERIF = "Georgia, 'Times New Roman', serif";
@@ -80,7 +81,7 @@ const url = (s) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
 
 export function faceSVG(card) {
   const color = isRed(card) ? RED : BLACK;
-  return svg(`<rect x="1.5" y="1.5" width="247" height="347" rx="16" fill="${PAPER}" stroke="#cfc8b6" stroke-width="3"/>` +
+  return svg(`<rect x="1.5" y="1.5" width="247" height="347" rx="16" fill="${PAPER}" stroke="${EDGE}" stroke-width="2.5"/>` +
     `<g fill="${color}">${cornerIndex(card)}${center(card)}</g>`);
 }
 
@@ -96,7 +97,7 @@ export function indexOverlaySVG(card) {
 
 function backSVG(defs, fill, extra = '') {
   return svg(`<defs>${defs}</defs>` +
-    `<rect x="1.5" y="1.5" width="247" height="347" rx="16" fill="${PAPER}" stroke="#cfc8b6" stroke-width="3"/>` +
+    `<rect x="1.5" y="1.5" width="247" height="347" rx="16" fill="${PAPER}" stroke="${EDGE}" stroke-width="2.5"/>` +
     `<rect x="13" y="13" width="224" height="324" rx="9" fill="${fill}"/>${extra}` +
     `<rect x="21" y="21" width="208" height="308" rx="6" fill="none" stroke="${PAPER}" stroke-opacity=".55" stroke-width="2"/>`);
 }
