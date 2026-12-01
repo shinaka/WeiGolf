@@ -183,6 +183,7 @@ function render() {
   Object.assign(label.style, { left: `${pileX + cw + gap * 2}px`, top: `${rowY + ch / 2 - 30}px` });
 
   $('undo').disabled = !G.undo(game);
+  $('restart').disabled = !G.restart(game);
 }
 
 function renderWithoutMotion() {
@@ -324,7 +325,7 @@ function showStuck(left) {
   const best = game.bestLeft < left ? ` Your best on this deal is ${plural(game.bestLeft, '1 card', '# cards')} left.` : '';
   showOver(`Out of moves - ${plural(left, '1 card', '# cards')} left`, hint + best, [
     ['Undo', () => $('undo').click()],
-    ['Restart Deal', () => { const r = G.restart(game); if (r) commit(r); }],
+    ['Restart Deal', restartDeal],
     ['New Game', moveOn],
   ]);
 }
@@ -358,6 +359,16 @@ function startNewGame() {
 function moveOn() {
   if (G.status(game) !== 'won' && game.bestLeft != null) record(game.bestLeft);
   startNewGame();
+}
+
+function restartDeal() {
+  const r = G.restart(game);
+  if (r) commit(r);
+}
+
+// A restart can't be taken back, so the top-bar button checks first.
+async function restartClicked() {
+  if (await ask('Start this deal over from the beginning?', 'Restart', 'Keep Playing')) restartDeal();
 }
 
 async function newGameClicked() {
@@ -484,6 +495,7 @@ function wire() {
   table.addEventListener('pointercancel', () => { press = null; });
 
   $('undo').onclick = () => { const prev = G.undo(game); if (prev) commit(prev); };
+  $('restart').onclick = restartClicked;
   $('new').onclick = newGameClicked;
   $('record').onclick = openRecord;
   $('options').onclick = () => { fillOptions(); $('options-dialog').showModal(); };

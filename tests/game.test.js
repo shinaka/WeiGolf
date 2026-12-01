@@ -154,3 +154,8 @@ test('restarting a deal puts every card back where it was dealt', () => {
   assert.deepEqual(r.moves, []);
   assert.equal(r.undos, 1, 'a restart counts as using undo');
 });
+
+test('there is nothing to restart before the first move', () => {
+  const g0 = state({ stacks: [['2C', '8S']], deck: ['3D', '7C'], discard: ['9H'] });
+  assert.equal(restart(g0), null);
+});

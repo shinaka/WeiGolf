@@ -76,7 +76,7 @@ export function undo(state) {
 
 // Back to the original deal. Counts as one use of undo.
 export function restart(state) {
-  if (status(state) === 'won') return null;
+  if (!state.moves.length || status(state) === 'won') return null;
   let s = state;
   while (s.moves.length) s = undo(s);
   return { ...s, undos: (state.undos ?? 0) + 1 };

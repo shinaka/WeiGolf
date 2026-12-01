@@ -3,7 +3,7 @@
 // background, so updates arrive the next time the game is opened.
 // Bump VERSION when publishing an update to the file list below.
 
-const VERSION = 'golf-v2';
+const VERSION = 'golf-v3';
 const FILES = [
   './',
   'index.html',

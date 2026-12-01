@@ -9,7 +9,8 @@ Pack version exactly (decoded from its original help file and program):
 - Nothing goes on a King; only a 2 goes on an Ace (no wraparound).
 - The game ends when the stacks are clear, or the deck is empty with no moves left.
 - Score is the number of cards left in the stacks; zero is a win.
-- Undo goes back one move at a time to the start of the game.
+- Undo goes back one move at a time to the start of the game. Restart goes all
+  the way back in one step (after a check), and counts as one undo.
 - The Record screen keeps the original columns (Games, Wins, and games grouped by
   cards left: 1–5 … 31–35) plus win %, average cards left, streaks, wins without
   undo, and recent games.
