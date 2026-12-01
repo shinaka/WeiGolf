@@ -18,6 +18,7 @@
 <body>
   <header class="bar">
     <h1>Golf</h1>
+    <button id="install" type="button" class="install" hidden>Install</button>
     <button id="undo" type="button">Undo</button>
     <button id="new" type="button">New Game</button>
     <button id="record" type="button">Record</button>
@@ -117,6 +118,18 @@
     </ul>
     <p><b>Modern</b> deals can always be won. <b>Classic</b> deals are completely random, like the original 1990 game, and most can't be won. Choose in Options. Each keeps its own record.</p>
     <div class="actions"><button id="howto-close" class="primary" type="button">Done</button></div>
+  </dialog>
+
+  <dialog id="install-dialog" class="wide">
+    <h2>Put Golf on your Home Screen</h2>
+    <p>Golf works best as an app. It opens full screen, plays without wifi, and keeps your scores safe.</p>
+    <ol class="steps">
+      <li><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/><path d="M12 3v12M8 7l4-4 4 4"/></svg></span><span>Tap the <b>Share</b> button in Safari's toolbar at the top of the screen. If you don't see it, tap <b>⋯</b> first.</span></li>
+      <li><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><span>Tap <b>Add to Home Screen</b>. You may need to scroll down to find it.</span></li>
+      <li><span class="step-icon step-word">Add</span><span>Tap <b>Add</b>. If you see <b>Open as Web App</b>, leave it switched on.</span></li>
+      <li><img class="step-icon" src="icons/apple-touch-icon.png" alt=""><span>From now on, open Golf with this icon on your Home Screen. That's where your scores are kept.</span></li>
+    </ol>
+    <div class="actions"><button id="install-close" class="primary" type="button">Got It</button></div>
   </dialog>
 
   <script type="module" src="js/app.js"></script>

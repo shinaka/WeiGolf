@@ -3,7 +3,7 @@
 // background, so updates arrive the next time the game is opened.
 // Bump VERSION when publishing an update to the file list below.
 
-const VERSION = 'golf-v1';
+const VERSION = 'golf-v2';
 const FILES = [
   './',
   'index.html',
@@ -14,6 +14,7 @@ const FILES = [
   'js/cards.js',
   'js/solver.js',
   'js/dealer.js',
+  'js/install.js',
   'art/art.json',
   'manifest.webmanifest',
   'icons/apple-touch-icon.png',

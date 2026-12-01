@@ -2,6 +2,7 @@ import * as G from './game.js';
 import * as S from './stats.js';
 import { dealWinnable } from './solver.js';
 import { loadArt, faceHTML, backHTML, backs } from './cards.js';
+import { shouldOfferInstall, currentEnvironment } from './install.js';
 
 // ---- Saved data (namespaced: GitHub Pages sites on one account share storage) ----
 
@@ -526,6 +527,11 @@ function wire() {
   $('messages').onchange = (e) => { prefs.messages = e.target.checked; save('prefs', prefs); };
   $('options-close').onclick = closeOptions;
   $('options-dialog').addEventListener('cancel', (e) => { e.preventDefault(); closeOptions(); });
+  $('install').onclick = () => $('install-dialog').showModal();
+  $('install-close').onclick = () => {
+    $('install-dialog').close();
+    try { sessionStorage.setItem(PREFIX + 'installShown', '1'); } catch { /* private mode */ }
+  };
   $('howto').onclick = () => $('howto-dialog').showModal();
   $('howto-close').onclick = () => $('howto-dialog').close();
 
@@ -535,6 +541,16 @@ function wire() {
     if (e.key === 'Backspace' && !document.querySelector('dialog[open]')) $('undo').click();
     if (e.key === 'F2') { e.preventDefault(); newGameClicked(); }
   });
+}
+
+// In Safari on an iPad, explain how to add Golf to the Home Screen (once per visit),
+// and keep an Install button in the top bar until it's opened from the icon.
+function offerInstall() {
+  if (!shouldOfferInstall(currentEnvironment())) return;
+  $('install').hidden = false;
+  let shown = false;
+  try { shown = sessionStorage.getItem(PREFIX + 'installShown') === '1'; } catch { /* private mode */ }
+  if (!shown) $('install-dialog').showModal();
 }
 
 async function init() {
@@ -549,6 +565,7 @@ async function init() {
   } else {
     startNewGame();
   }
+  offerInstall();
   // Ask the browser to treat saved stats as precious and never evict them.
   navigator.storage?.persist?.()?.catch(() => {});
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
