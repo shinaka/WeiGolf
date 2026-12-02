@@ -30,8 +30,13 @@ No build step: plain HTML, CSS, and JavaScript modules.
 
 ```sh
 python3 -m http.server 8765   # then open http://localhost:8765
-npm test                      # rules and stats tests (Node 20+)
+npm test                      # unit tests (Node 20+)
+npm install && npx playwright install webkit   # once, for the iPad check
+npm run check                 # plays it in Safari's engine on an emulated iPad
 ```
+
+`npm run check -- https://shinaka.github.io/WeiGolf/` checks the live site
+instead. It saves screenshots and prints where they are.
 
 ## Files
 
@@ -46,6 +51,9 @@ npm test                      # rules and stats tests (Node 20+)
 | `sw.js` | Offline support. Bump `VERSION` whenever you publish an update. |
 | `art/` | The decks (Options → Deck) and their pictures. See `art/README.md`. |
 | `tools/make_number_cards.py` | Draws the Standard deck's 40 number cards to match its court cards. |
+| `tools/prepare_art.py` | Resizes a new card picture to 750 × 1050 for a deck. |
+| `tools/ipad-check.mjs` | The emulated iPad check behind `npm run check`. |
+| `CLAUDE.md` | Background and working notes for Claude. |
 
 ## Saved data
 
