@@ -5,7 +5,7 @@ a narrow bold serif over the suit symbol in the corners, the art's own red, and
 suit shapes lifted from the court cards' corners (tools/suits/*.png).
 
 Usage (macOS, needs Pillow):  python3 tools/make_number_cards.py
-Writes art/AS.jpg ... art/TC.jpg. Works in the art's 1060x1484 layout, then
+Writes art/standard/AS.jpg ... TC.jpg. Works in the art's 1060x1484 layout, then
 saves at 750x1050 like the court card images.
 """
 from pathlib import Path
@@ -94,6 +94,6 @@ def draw_card(rank, suit):
 if __name__ == '__main__':
     for suit in 'SHDC':
         for rank in 'A23456789T':
-            path = ROOT / 'art' / f'{rank}{suit}.jpg'
+            path = ROOT / 'art' / 'standard' / f'{rank}{suit}.jpg'
             draw_card(rank, suit).save(path, 'JPEG', quality=90, optimize=True, progressive=True)
-    print('wrote 40 cards to', ROOT / 'art')
+    print('wrote 40 cards to', ROOT / 'art' / 'standard')

@@ -1,7 +1,7 @@
 import * as G from './game.js';
 import * as S from './stats.js';
 import { dealWinnable } from './solver.js';
-import { loadArt, faceHTML, backHTML, backs } from './cards.js';
+import { loadArt, faceHTML, backHTML, decks } from './cards.js';
 import { shouldOfferInstall, currentEnvironment } from './install.js';
 
 // ---- Saved data (namespaced: GitHub Pages sites on one account share storage) ----
@@ -44,7 +44,7 @@ const table = $('table');
 const escapeHTML = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const plural = (n, one, many) => (n === 1 ? one : many.replace('#', n));
 
-let prefs = { back: 'crimson', messages: true, mode: 'modern', ...load('prefs', {}) };
+let prefs = { deck: 'standard', messages: true, mode: 'modern', ...load('prefs', {}) };
 let stats = load('stats', null);
 if (!Array.isArray(stats?.games)) stats = S.emptyStats();
 const saved = validGame(load('game', null));
@@ -103,17 +103,20 @@ function buildCards() {
       const el = document.createElement('div');
       el.className = 'card down';
       el.dataset.card = card;
-      el.innerHTML = `<div class="inner"><div class="side front">${faceHTML(card)}</div>` +
-        `<div class="side back">${backHTML(prefs.back)}</div></div>`;
+      el.innerHTML = '<div class="inner"><div class="side front"></div><div class="side back"></div></div>';
       table.append(el);
       els.set(card, el);
     }
   }
+  applyDeck();
 }
 
-function applyBack() {
-  const html = backHTML(prefs.back);
-  for (const el of els.values()) el.querySelector('.side.back').innerHTML = html;
+function applyDeck() {
+  const back = backHTML(prefs.deck);
+  for (const [card, el] of els) {
+    el.querySelector('.side.front').innerHTML = faceHTML(card, prefs.deck);
+    el.querySelector('.side.back').innerHTML = back;
+  }
 }
 
 let geo;
@@ -467,9 +470,11 @@ async function restoreStats(file) {
 function fillOptions() {
   for (const r of document.querySelectorAll('input[name="mode"]')) r.checked = r.value === prefs.mode;
   $('mode-note').textContent = '';
-  $('backs').innerHTML = backs().map((b) =>
-    `<button type="button" class="back-choice" data-id="${escapeHTML(b.id)}" aria-pressed="${b.id === prefs.back}">` +
-    `<img class="${b.photo ? 'photo' : ''}" src="${escapeHTML(b.src)}" alt=""><span>${escapeHTML(b.name)}</span></button>`).join('');
+  // Each deck is shown as its back with a King in front.
+  $('decks').innerHTML = decks().map((d) =>
+    `<button type="button" class="deck-choice" data-id="${escapeHTML(d.id)}" aria-pressed="${d.id === prefs.deck}">` +
+    `<span class="pair"><span class="mini back">${backHTML(d.id)}</span><span class="mini face">${faceHTML('KH', d.id)}</span></span>` +
+    `<span class="name">${escapeHTML(d.name)}</span></button>`).join('');
   $('messages').checked = prefs.messages;
 }
 
@@ -528,13 +533,13 @@ function wire() {
       $('mode-note').textContent = game.mode === prefs.mode ? '' : `Your next deal will be ${kind}.`;
     };
   }
-  $('backs').onclick = (e) => {
-    const choice = e.target.closest('.back-choice');
+  $('decks').onclick = (e) => {
+    const choice = e.target.closest('.deck-choice');
     if (!choice) return;
-    prefs.back = choice.dataset.id;
+    prefs.deck = choice.dataset.id;
     save('prefs', prefs);
-    applyBack();
-    for (const b of $('backs').children) b.setAttribute('aria-pressed', b === choice);
+    applyDeck();
+    for (const b of $('decks').children) b.setAttribute('aria-pressed', b === choice);
   };
   $('messages').onchange = (e) => { prefs.messages = e.target.checked; save('prefs', prefs); };
   $('options-close').onclick = closeOptions;
@@ -567,6 +572,7 @@ function offerInstall() {
 
 async function init() {
   await loadArt();
+  if (!decks().some((d) => d.id === prefs.deck)) prefs.deck = decks()[0].id;
   buildCards();
   measure();
   wire();

@@ -1,5 +1,5 @@
-// Card artwork. Default faces and backs are drawn here as SVG; any card or
-// back can be replaced by an image listed in art/art.json (see art/README.md).
+// Card artwork. Default faces and backs are drawn here as SVG. The decks listed
+// in art/art.json pair a back with any face pictures (see art/README.md).
 
 // Colours and edge match the family card art.
 const RED = '#da0201', BLACK = '#050505', PAPER = '#ffffff', EDGE = '#050505';
@@ -145,49 +145,63 @@ const BUILT_IN_BACKS = [
   },
 ];
 
-// ---- Custom art (art/art.json) ---------------------------------------------
+// The built-in designs a deck can name as its back.
+export const BACK_DESIGNS = BUILT_IN_BACKS.map((b) => b.id);
 
-let art = { faces: {}, backs: [], addCorners: true };
+// ---- Decks (art/art.json) ---------------------------------------------------
+
+// A deck is a set of faces and a back. Cards a deck has no picture for are drawn.
+const deck = (d) => ({
+  id: d.id,
+  name: d.name ?? d.id,
+  back: d.back ?? BACK_DESIGNS[0],
+  faces: d.faces ?? {},
+  addCorners: d.addCorners !== false,
+});
+
+const STANDARD = deck({ id: 'standard', name: 'Standard' });
+let allDecks = [STANDARD];
 
 export async function loadArt() {
   try {
     const res = await fetch('art/art.json', { cache: 'no-cache' });
     if (res.ok) {
       const data = await res.json();
-      art = { faces: data.faces ?? {}, backs: data.backs ?? [], addCorners: data.addCorners !== false };
+      if (data.decks?.length) allDecks = data.decks.map(deck);
     }
   } catch {
     // Offline before the art list was ever cached: fall back to the drawn cards.
   }
 }
 
-export function backs() {
-  return [
-    ...BUILT_IN_BACKS.map((b) => ({ id: b.id, name: b.name, src: url(b.svg) })),
-    ...art.backs.map((b) => ({ id: b.id, name: b.name, src: `art/${b.file}`, photo: true })),
-  ];
-}
+export const decks = () => allDecks.map(({ id, name }) => ({ id, name }));
+
+const find = (id) => allDecks.find((d) => d.id === id) ?? allDecks[0];
 
 const faceCache = new Map();
 
-// Returns the HTML for a card's face: the drawn card, or custom art. Unless the
-// art list says its pictures already have corners, the game's corner index is
-// laid over custom art so every card reads the same way.
-export function faceHTML(card) {
-  if (!faceCache.has(card)) {
-    const file = art.faces[card];
+// Returns the HTML for a card's face in a deck: the drawn card, or the deck's
+// picture. Unless the deck says its pictures already have corners, the game's
+// corner index is laid over them so every card reads the same way.
+export function faceHTML(card, deckId) {
+  const d = find(deckId);
+  const key = `${d.id}:${card}`;
+  if (!faceCache.has(key)) {
+    const file = d.faces[card];
     let html = `<img src="${url(faceSVG(card))}" alt="" draggable="false">`;
     if (file) {
       html = `<img class="photo" src="art/${file}" alt="" draggable="false">`;
-      if (art.addCorners) html += `<img class="ix" src="${url(indexOverlaySVG(card))}" alt="" draggable="false">`;
+      if (d.addCorners) html += `<img class="ix" src="${url(indexOverlaySVG(card))}" alt="" draggable="false">`;
     }
-    faceCache.set(card, html);
+    faceCache.set(key, html);
   }
-  return faceCache.get(card);
+  return faceCache.get(key);
 }
 
-export function backHTML(id) {
-  const all = backs();
-  const b = all.find((x) => x.id === id) ?? all[0];
-  return `<img class="${b.photo ? 'photo' : ''}" src="${b.src}" alt="" draggable="false">`;
+// A deck's back is a built-in design, or a picture when it names a file.
+export function backHTML(deckId) {
+  const { back } = find(deckId);
+  if (/\.\w+$/.test(back)) return `<img class="photo" src="art/${back}" alt="" draggable="false">`;
+  const b = BUILT_IN_BACKS.find((x) => x.id === back) ?? BUILT_IN_BACKS[0];
+  return `<img src="${url(b.svg)}" alt="" draggable="false">`;
 }

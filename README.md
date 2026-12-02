@@ -41,11 +41,11 @@ npm test                      # rules and stats tests (Node 20+)
 | `js/stats.js` | Game record, stats, and backup files. Pure, fully tested. |
 | `js/solver.js` | Finds a winning line for a deal; used to make Modern deals. Tested. |
 | `js/dealer.js` | Background worker that solves the next Modern deal ahead of time. |
-| `js/cards.js` | Card faces and backs (drawn as SVG) and custom art loading. |
+| `js/cards.js` | Card faces and backs (drawn as SVG) and the decks in `art/art.json`. |
 | `js/app.js` | The table, taps, animation, dialogs, and saving. |
 | `sw.js` | Offline support. Bump `VERSION` whenever you publish an update. |
-| `art/` | Card pictures: all 52 faces. See `art/README.md`. |
-| `tools/make_number_cards.py` | Draws the 40 number cards to match the court card art. |
+| `art/` | The decks (Options → Deck) and their pictures. See `art/README.md`. |
+| `tools/make_number_cards.py` | Draws the Standard deck's 40 number cards to match its court cards. |
 
 ## Saved data
 

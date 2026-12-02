@@ -277,24 +277,38 @@ dialog button.danger { background: #f3dcdf; color: var(--danger); }
 .recent .win { color: var(--felt); font-weight: 700; }
 .recent .empty { grid-column: 1 / -1; color: #777; border: none; }
 
-.backs {
+/* Sized so six decks fit in one row in landscape, keeping Done on screen. */
+.decks {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 10px;
 }
 
-.back-choice {
+.deck-choice {
   min-height: 0;
-  padding: 6px;
+  padding: 8px 6px 6px;
   border-radius: 14px;
   background: transparent;
   border: 4px solid transparent;
 }
 
-.back-choice[aria-pressed="true"] { border-color: var(--felt); background: #eef3ee; }
-.back-choice img { display: block; width: 84px; height: 118px; border-radius: 8px; object-fit: cover; }
-.back-choice .photo { padding: 5px; background: #fff; box-shadow: inset 0 0 0 1px #050505; }
-.back-choice span { display: block; font-size: 15px; margin-top: 4px; }
+.deck-choice[aria-pressed="true"] { border-color: var(--felt); background: #eef3ee; }
+.deck-choice .pair { display: block; position: relative; width: 100px; height: 104px; }
+.deck-choice .mini {
+  position: absolute;
+  top: 3px;
+  width: 68px;
+  height: 95px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+.deck-choice .mini.back { left: 2px; transform: rotate(-5deg); }
+.deck-choice .mini.face { right: 2px; transform: rotate(5deg); }
+.deck-choice .mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.deck-choice .mini.back img.photo { inset: 5%; width: 90%; height: 90%; border-radius: 4px; }
+.deck-choice .name { display: block; font-size: 15px; margin-top: 4px; }
 
 .toggle {
   display: flex;
